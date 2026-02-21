@@ -1,0 +1,203 @@
+/* HOME PAGE */
+.home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-content {
+  text-align: center;
+}
+
+/* FALLING TEXT */
+.falling {
+  opacity: 0;
+  transform: translateY(-80px);
+  animation: fallIn 1s ease forwards;
+}
+
+.hello {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  animation-delay: 0.2s;
+}
+
+.love {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  margin-top: 10px;
+  animation-delay: 0.5s;
+}
+
+.love span {
+  color: #c84b7a;
+  font-style: italic;
+}
+
+.subtitle {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: #666;
+  animation-delay: 0.9s;
+}
+
+/* BUTTONS */
+.buttons {
+  margin-top: 35px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 1.3s;
+}
+
+.btn {
+  padding: 12px 26px;
+  border-radius: 25px;
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn.yes {
+  background: #c84b7a;
+  color: white;
+}
+
+.btn.no {
+  background: transparent;
+  border: 1px solid #c84b7a;
+  color: #c84b7a;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+}
+
+/* ANIMATIONS */
+@keyframes fallIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .hello {
+    font-size: 2.5rem;
+  }
+  .love {
+    font-size: 2.8rem;
+  }
+}
+
+a {
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* AUTH OVERLAY */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s ease;
+  z-index: 999;
+}
+
+.auth-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* AUTH BOX */
+.auth-box {
+  background: white;
+  padding: 30px;
+  width: 90%;
+  max-width: 320px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: popIn 0.5s ease;
+}
+
+.auth-box h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+.auth-box p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.auth-box input {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.auth-box button {
+  margin-top: 20px;
+  padding: 12px;
+  width: 100%;
+  border-radius: 25px;
+  border: none;
+  background: #c84b7a;
+  color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.3s ease;
+}
+
+.auth-box button:hover {
+  transform: scale(1.05);
+}
+
+.auth-msg {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #c84b7a;
+}
+
+/* POP ANIMATION */
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
